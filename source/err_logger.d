@@ -1,6 +1,9 @@
 module err_logger;
 
+import std.conv;
 import std.stdio;
+
+import krug_module;
 
 enum Log_Level {
 	Fatal,
@@ -11,7 +14,9 @@ enum Log_Level {
 
 static void Log(Log_Level lvl, string str) {
 	auto out_stream = (lvl == Log_Level.Error || lvl == Log_Level.Fatal) ? stderr : stdout;
-	out_stream.writef(str);
+	import std.uni : toLower;
+	auto error_level = toLower(to!string(lvl));
+	out_stream.writeln(error_level ~ ": " ~ str);
 }
 
 static void Error(string str) {
