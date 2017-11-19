@@ -357,7 +357,7 @@ class Parser : Compilation_Phase  {
             }
             expect(".");
         }
-
+        
         return res;
     }
 
@@ -541,7 +541,8 @@ class Parser : Compilation_Phase  {
             consume();
 
             while (has_next()) {
-                sigil.restrictions ~= parse_type_path();
+                // TODO FIXME, this should be parse_type_path apparently.
+                sigil.restrictions ~= parse_type();
                 if (!peek().cmp("+")) {
                     break;
                 }

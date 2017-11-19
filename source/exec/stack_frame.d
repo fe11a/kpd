@@ -16,11 +16,13 @@ class Stack_Frame {
 		this.parent_thread = parent_thread;
 	}
 
-	void push(T)(T value) {
-		locals.append!T(value, Endian.bigEndian);
+	uint store_local(T)(T value) {
+		locals[local_index].append!T(value, Endian.bigEndian);
+		local_index += value.size_of;
+		return local_index;
 	}
 
-	T pop(T)() {
-		return locals.peek!(T, Endian.bigEndian);
+	T get_local(T)(uint addr) {
+		return locals[addr].peek!(T, Endian.bigEndian);
 	}
 }
