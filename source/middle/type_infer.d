@@ -1,56 +1,21 @@
 module sema.type_infer;
 
+import std.conv;
+
 import ast;
 import sema.visitor;
 import sema.analyzer : Semantic_Pass;
 import sema.range;
 import sema.type;
+import sema.infer;
 import krug_module;
 import err_logger;
 
-struct Type_Inferrer {
-
-}
-
-// type environment contains all of the types that have
-// been registered, this works _alongside_ the scope though
-// it could be embedded into the scope.
-//
-// basically we have the top most type environment which
-// contains all of our primitives
-// whenever we enter a new scope and we create new types
-// we register them, then we look up types in the type environment
-// working our way outwards, 
-//
-// though perhaps an optimisation could
-// be to copy all of the primitive types into any
-// new child scopes otherwise we will have to search N
-// layers outwards to get something as simple as a boolean
-// and N could be a big number!
-class Type_Environment {
-	Type_Environment parent;
-
-	this() {
-		
-	}
-
-	Type[string] environment;
-
-	// for example we could register that
-	// true -> bool
-	// false -> bool
-	// or add -> f(int, int) : int
-	void register_type(string key, Type t) {
-		assert(key !in environment);
-		environment[key] = t;
-	}
-}
-
-class Type_Inferrer_Pass : Top_Level_Node_Visitor, Semantic_Pass {
+class Type_Infer_Pass : Top_Level_Node_Visitor, Semantic_Pass {
 	Scope current;
 
 	override void analyze_named_type_node(ast.Named_Type_Node node) {
-        
+		
     }
 
     override void analyze_function_node(ast.Function_Node node) {
@@ -61,6 +26,19 @@ class Type_Inferrer_Pass : Top_Level_Node_Visitor, Semantic_Pass {
         }
 
         pop_scope();
+    }
+
+    void visit_variable_stat(ast.Variable_Statement_Node var) {
+
+    }
+
+    void visit_stat(ast.Statement_Node stat) {
+    	if (auto var = cast(Variable_Statement_Node) stat) {
+    		visit_variable_stat(var);
+    	}
+    	else {
+	    	err_logger.Warn("type_infer: unhandled statement " ~ to!string(stat));
+    	}
     }
 
     void visit_block(ast.Block_Node block) {
