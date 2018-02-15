@@ -32,6 +32,12 @@ class Type_Infer_Pass : Top_Level_Node_Visitor, Semantic_Pass {
         pop_scope();
     }
 
+    void visit_while_loop(ast.While_Statement_Node while_loop) {
+        // TODO. this should be a boolean
+        // inferrer.analyze(while_loop.condition, current.env);
+        pragma(msg, "while loop infer");
+    }
+
     void visit_call(ast.Call_Node call) {
         // TODO:
     }
@@ -40,8 +46,11 @@ class Type_Infer_Pass : Top_Level_Node_Visitor, Semantic_Pass {
     	if (auto var = cast(Variable_Statement_Node) stat) {
     		analyze_let_node(var);
     	}
-        else if (auto call = cast(Call_Node)stat) {
+        else if (auto call = cast(Call_Node) stat) {
             visit_call(call);
+        }
+        else if (auto while_loop = cast(While_Statement_Node) stat) {
+            visit_while_loop(while_loop);
         }
     	else {
 	    	err_logger.Warn("type_infer: unhandled statement " ~ to!string(stat));
