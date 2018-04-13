@@ -1,0 +1,45 @@
+#{c_func}
+func printf() s32;
+
+func main() {
+	{
+		let a = 1;
+		let b = 0;
+		if a && b {
+			printf(c"a1,b0 => a&&b\n");
+		}
+		if a || b {
+			printf(c"a1,b0 => a||b\n");
+		}
+	}
+	{
+		let a = 0;
+		let b = 1;
+		if a && b {
+			printf(c"a0,b1 => a&&b\n");
+		}
+		if a || b {
+			printf(c"a0,b1 => a||b\n");
+		}
+	}
+	{
+		let a = 1;
+		let b = 1;
+		if a && b {
+			printf(c"a1,b1 => a&&b\n");
+		}
+		if a || b {
+			printf(c"a1,b1 => a||b\n");
+		}
+	}
+	{
+		let a = 0;
+		let b = 0;
+		if a && b {
+			printf(c"a0, b0 => a&&b\n");
+		}
+		if a || b {
+			printf(c"a0,b0 => a||b\n");
+		}
+	}
+}
