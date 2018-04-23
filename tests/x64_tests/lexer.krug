@@ -5,15 +5,16 @@ type Lexer struct {
 	position u64,
 };
 
-func start(self *Lexer) {
-	let lex Lexer = @self;
-	printf(c"lexing from pos: %d\n", lex.position);
+func start(self Lexer) {
+	printf(c"lexing from pos: %d\n", self.position);
+	self.position = 32 as u64;
+	printf(c"lexing from pos: %d\n", self.position);
 }
 
 func main() {
 	let lex Lexer;
 	lex.position = 10 as u64;
-
-	let ptr_lex *Lexer = &lex;
-	start(ptr_lex);
+	printf(c"pos is: %d\n", lex.position);
+	start(lex);
+	printf(c"pos is: %d\n", lex.position);
 }
