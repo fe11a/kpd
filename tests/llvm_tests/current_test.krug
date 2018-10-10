@@ -24,22 +24,13 @@ func printf(fmt *u8) s32;
 #{c_func, variadic}
 func scanf(fmt *u8) s32;
 
-#{packed}
-type Packed struct {
-	a f32,
-	b s32,
-	c u8,
-	d u8,
-	s u16,
-};
+func f(a f64, b f64) f64 {
+	return a - b;
+}
 
 func main() {
-	let foo (s32, s32);
-
-	let g = 1;
-
-	foo.0 = g + 1232;
-	foo.1 = 69;
-
-	printf(c"foo.0 is %d and foo.1 is %d\n", foo.0, foo.1);
+	let a = 3.141;
+	let b = 4.1111;
+	let g = f(a, b);
+	printf(c"%f\n", a + b, g);
 }

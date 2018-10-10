@@ -1,0 +1,38 @@
+#module main
+
+/*
+	todo list:
+
+	- next statement 
+	- break statement
+	- make sure next and break do not
+	  cause dead code
+	- make sure next/break are in 
+	  looping structures?
+	- make sure defer runs before
+	  return statements.
+	- defer is only legal on certain statements
+	- size_of only works with expressions so size_of(Type_Node_Path)
+	  is not allowed. this should maybe change
+	- remove eval blocks since anonymous functions exist
+
+*/
+
+#{c_func, variadic}
+func printf(fmt *u8) s32;
+
+#{c_func, variadic}
+func scanf(fmt *u8) s32;
+
+type Position (s32, s32);
+
+func print_tuple(foo (s32, s32)) {
+	printf(c"(%d, %d)\n", foo.0, foo.1);
+}
+
+func main() {
+	let f (s32, s32);
+	f.0 = 15;
+	f.1 = 66;
+	print_tuple(f);
+}
